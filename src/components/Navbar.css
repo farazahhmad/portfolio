@@ -1,0 +1,131 @@
+.keycap-nav-wrap {
+  position: fixed;
+  top: clamp(14px, 2.6vh, 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+}
+
+.keycap-tray {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 12px;
+  background: rgba(16, 16, 16, 0.78);
+  border: 1px solid rgba(228, 226, 208, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(228, 226, 208, 0.06);
+}
+
+.keycap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.keycap-btn__housing {
+  position: relative;
+  display: inline-flex;
+  padding-bottom: 4px;
+  border-radius: 8px;
+  background: #0b0b0b;
+  border: 1px solid rgba(228, 226, 208, 0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.keycap-btn__face {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #232323 0%, #171717 100%);
+  border: 1px solid rgba(228, 226, 208, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(228, 226, 208, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.keycap-btn__label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(228, 226, 208, 0.78);
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.keycap-btn:hover .keycap-btn__face {
+  transform: translate3d(0, 1px, 0);
+  border-color: rgba(228, 226, 208, 0.28);
+  background: linear-gradient(180deg, #292929 0%, #1b1b1b 100%);
+}
+
+.keycap-btn:hover .keycap-btn__label {
+  color: var(--text);
+}
+
+.keycap-btn:active .keycap-btn__face,
+.keycap-btn.is-pressed .keycap-btn__face {
+  transform: translate3d(0, 3.5px, 0);
+  background: linear-gradient(180deg, #1a1a1a 0%, #141414 100%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.keycap-btn.is-active .keycap-btn__face {
+  border-color: rgba(228, 226, 208, 0.36);
+  background: linear-gradient(180deg, #2a2925 0%, #1c1b18 100%);
+}
+
+.keycap-btn.is-active .keycap-btn__label {
+  color: var(--text);
+}
+
+.keycap-btn:focus-visible .keycap-btn__housing {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .keycap-tray {
+    gap: 4px;
+    padding: 4px;
+    border-radius: 10px;
+  }
+
+  .keycap-btn__face {
+    padding: 6px 9px;
+  }
+
+  .keycap-btn__label {
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keycap-btn__face {
+    transition: none;
+  }
+}

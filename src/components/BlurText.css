@@ -1,0 +1,33 @@
+.rb-blur-text {
+  margin: 0;
+}
+
+.rb-blur-text__word-wrap {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translate3d(0, 10px, 0);
+  transition-property: opacity, filter, transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, filter, transform;
+}
+
+.rb-blur-text.is-visible .rb-blur-text__word-wrap {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0);
+}
+
+.rb-blur-text__word--italic {
+  font-size: 1.12em;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-blur-text__word-wrap {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}
