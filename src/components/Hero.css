@@ -135,6 +135,7 @@
 }
 
 .hero__role-line {
+  flex-shrink: 0;
   width: 34px;
   height: 1px;
   background: rgba(228, 226, 208, 0.45);
@@ -190,7 +191,9 @@
   .hero__role {
     margin-top: 14px;
     gap: 10px;
-    letter-spacing: 0.14em;
+    font-size: clamp(0.7rem, 2.7vw, 0.95rem);
+    letter-spacing: 0.11em;
+    line-height: 1.4;
   }
 
   .hero__role-line {

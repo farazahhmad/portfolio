@@ -1,6 +1,6 @@
 export const profile = {
   name: 'FARAZ AHMED',
-  role: 'Video Editor',
+  role: 'VIDEO EDITOR - VIDEOGRAPHER - FILMMAKER',
   photo: '/images/Gemini_Generated_Image_vrfs2rvrfs2rvrfs.png',
   nav: [
     { label: 'About', href: '#about', keyHint: '01' },
